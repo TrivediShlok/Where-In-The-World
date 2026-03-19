@@ -5,6 +5,7 @@ const main = document.querySelector("main");
 const Allcountryurl =
     "https://restcountries.com/v3.1/all?fields=name,capital,flags,population,region";
 const filterBy = document.querySelector("#filter");
+const themeBtn = document.querySelector(".darkLightBtn");
 
 let allCountriesData;
 
@@ -17,14 +18,14 @@ searchInput.addEventListener("input", (e) => {
     displayCard(filtercountries);
 });
 
-console.log(filterBy)
+console.log(filterBy);
 filterBy.addEventListener("change", (e) => {
     const region = filterBy.value;
     console.log(region);
     const url = region
         ? `https://restcountries.com/v3.1/region/${encodeURIComponent(region)}?fields=name,capital,flags,region,population`
         : `https://restcountries.com/v3.1/all?fields=name,capital,flags,region,population`;
-    console.log(url)
+    console.log(url);
     fetch(url)
         .then((res) => res.json())
         .then((data) => {
@@ -66,3 +67,35 @@ fetch(Allcountryurl)
     });
 
 main.appendChild(countrycontainer);
+let darkmodeholder=JSON.parse(localStorage.getItem("darkmodeholder")) || {"darkmode":false};
+themeBtn.addEventListener("click", (e) => {
+    console.log(themeBtn.innerHTML)
+    document.body.classList.toggle("dark");
+    if (document.body.classList.contains("dark")) {
+        darkmodeholder.darkmode=true;
+        themeBtn.innerHTML = `
+            <p><i class="fa-solid fa-sun"></i>&nbsp;&nbsp Light Mode</p>
+        `;
+    } else {
+        darkmodeholder.darkmode=false
+        themeBtn.innerHTML = `
+            <p><i class="fa-regular fa-moon"></i>&nbsp;&nbsp Dark Mode</p>
+        `;
+    }
+    localStorage.setItem("darkmodeholder",JSON.stringify(darkmodeholder))
+});
+
+if (darkmodeholder.darkmode){
+    document.body.classList.add("dark");
+    themeBtn.innerHTML = `
+    <p><i class="fa-solid fa-sun"></i>&nbsp;&nbsp Light Mode</p>
+    `;
+    
+}
+else{
+    document.body.classList.remove("dark");
+    
+    themeBtn.innerHTML = `
+<p><i class="fa-regular fa-moon"></i>&nbsp;&nbsp Dark Mode</p>
+    `;
+}

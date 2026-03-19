@@ -2,26 +2,36 @@
     box-sizing: border-box;
 }
 body {
+    --elementColor: hsl(0, 100%, 100%);
+    --backgroundColor: hsl(0, 0%, 99%);
+    --textColor:hsl(200, 15%, 8%);
+    --inputolor:hsl(0, 0%, 50%);
     margin: 0px;
     font-family: Nunito, sans-serif;
-    background-color: #fcfcfc;
+    color: var(--textColor);
+    background-color: var(--backgroundColor);
 }
 
 header {
-    background-color: #ffffff;
+    background-color: var(--elementColor);
     box-shadow: 0px 2px 5px 1px rgb(0, 0, 0, 0.15);
 }
 .header-container {
     display: flex;
-    background-color: #ffffff;
+    background-color: var(--elementColor);
     justify-content: space-between;
     align-items: center;
     max-width: 1200px;
     margin-inline: auto;
+    padding-inline: 1.5rem;
 }
 .header-container h2 {
     font-weight: 800;
     font-size: 1.7rem;
+}
+
+.darkLightBtn{
+    cursor: pointer;
 }
 
 .countriesContainer {
@@ -30,6 +40,7 @@ header {
     display: flex;
     gap: 4rem;
     flex-wrap: wrap;
+    background-color: var(--backgroundColor);
 }
 
 .country-card {
@@ -37,8 +48,8 @@ header {
     overflow: hidden;
     border-radius: 10px;
     cursor: pointer;
+    background-color: var(--elementColor);
     padding-bottom: 2.5rem;
-    background-color: #ffffff;
     box-shadow: 1px 1px 8px 1px rgb(0, 0, 0, 0.1);
     transition: all 0.2s ease-in-out;
 }
@@ -69,6 +80,7 @@ header {
     display: flex;
     justify-content: space-between;
     max-width: 1200px;
+    background-color: var(--backgroundColor);
     margin: 16px auto;
     padding: 3rem 2rem 4rem;
 }
@@ -83,17 +95,19 @@ header {
     gap: 6px;
     padding-left: 1.5rem;
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: var(--elementColor);
 }
 .search input {
     width: 100%;
     height: 100%;
     font-size: medium;
     border: none;
+    color: var(--inputolor);
+    background-color: var(--elementColor);
 }
 .filter select {
     appearance: none;
-
+    
     background-image: url("data:image/svg+xml;utf8,<svg fill='%23000000' width='14' height='14' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M6 9l6 6 6-6' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>");
     background-repeat: no-repeat;
     background-position: right 25px center; /* ← move left or right */
@@ -109,7 +123,15 @@ header {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background-color: #ffffff;
+    color: var(--textColor);
+    background-color: var(--elementColor);
+}
+body.dark {
+    --elementColor: hsl(209, 23%, 22%);
+    --backgroundColor: hsl(207, 26%, 17%);
+     --textColor:hsl(0, 100%, 100%);
+    --inputolor:hsl(0, 0%, 50%);
+
 }
 input:focus {
     outline: none;

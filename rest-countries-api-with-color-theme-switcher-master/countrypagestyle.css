@@ -2,19 +2,24 @@
     box-sizing: border-box;
 }
 body {
+        --elementColor: hsl(0, 100%, 100%);
+    --backgroundColor: hsl(0, 0%, 99%);
+    --textColor:hsl(200, 15%, 8%);
+    --inputolor:hsl(0, 0%, 50%);
     margin: 0px;
     font-family: Nunito, sans-serif;
-    background-color: #fcfcfc;
+    background-color: var(--backgroundColor);
+    color: var(--textColor);
 }
 
 header {
-    background-color: #ffffff;
+    background-color: var(--elementColor);
     box-shadow: 0px 2px 5px 1px rgb(0, 0, 0, 0.15);
 }
 .header-container {
     padding: 1rem;
     display: flex;
-    background-color: #ffffff;
+    background-color: var(--elementColor);
     justify-content: space-between;
     align-items: center;
     max-width: 1250px;
@@ -30,9 +35,12 @@ header {
     margin-inline: auto;
     
 }
+.dark-light-them{
+    cursor: pointer;
+}
 .back-btn {
     margin-top: 3.5rem;
-    background-color: #ffffff;
+    background-color: var(--elementColor);
     border: 1px solid black;
     width: 110px;
     height: 2.5rem;
@@ -40,6 +48,7 @@ header {
     font-family: inherit;
     font-size: 1rem;
     font-weight: 300;
+    color: inherit;
 }
 .country-info {
     display: flex;
@@ -61,6 +70,13 @@ header {
 .detail-text {
     display: flex;
     gap: 2rem;
+}
+body.dark {
+    --elementColor: hsl(209, 23%, 22%);
+    --backgroundColor: hsl(207, 26%, 17%);
+     --textColor:hsl(0, 100%, 100%);
+    --inputolor:hsl(0, 0%, 50%);
+
 }
 .border-country {
     margin-top: 48px;
